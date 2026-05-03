@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Subjects — RMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Subjects</h1>
+    <p class="page-sub">{{ subjects | length }} subject(s) configured</p>
+  </div>
+  <a href="{{ url_for('add_subject') }}" class="btn btn-primary">+ Add Subject</a>
+</div>
+<div class="card">
+  {% if subjects %}
+  <table class="table">
+    <thead><tr><th>#</th><th>Subject Name</th><th>Class</th><th>Max Marks</th></tr></thead>
+    <tbody>
+      {% for s in subjects %}
+      <tr>
+        <td class="muted">{{ loop.index }}</td>
+        <td><strong>{{ s.name }}</strong></td>
+        <td>{{ s.class }}</td>
+        <td>{{ s.max_marks }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><div class="empty-icon">📚</div><p>No subjects added yet.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

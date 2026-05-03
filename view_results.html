@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Results — RMS{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">All Results</h1>
+    <p class="page-sub">{{ results | length }} record(s) found</p>
+  </div>
+  <a href="{{ url_for('add_result') }}" class="btn btn-primary">+ Add Result</a>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <form method="GET" class="filter-form">
+    <input type="text" name="search" value="{{ search }}" class="form-input" placeholder="Search by name or roll no…"/>
+    <select name="exam" class="form-input">
+      <option value="">All Exams</option>
+      {% for e in ['Unit Test 1','Unit Test 2','Mid Term','Pre-Board','Final / Annual'] %}
+      <option value="{{ e }}" {% if exam == e %}selected{% endif %}>{{ e }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('view_results') }}" class="btn btn-outline">Reset</a>
+  </form>
+</div>
+
+<div class="card">
+  {% if results %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Subject</th>
+        <th>Marks</th>
+        <th>%</th>
+        <th>Status</th>
+        <th>Exam</th>
+        <th>Year</th>
+        <th>Report</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      {% set pct = ((r.marks_obtained / r.max_marks) * 100) | round(1) %}
+      {% set passed = r.marks_obtained >= (r.max_marks * 0.33) %}
+      <tr>
+        <td><span class="badge">{{ r.roll_no }}</span></td>
+        <td><strong>{{ r.name }}</strong></td>
+        <td>{{ r.class }}</td>
+        <td>{{ r.subject }}</td>
+        <td>{{ r.marks_obtained }}/{{ r.max_marks }}</td>
+        <td>
+          <div class="progress-wrap">
+            <div class="progress-bar" style="width:{{ pct }}%;background:{% if pct>=60 %}#22c55e{% elif pct>=33 %}#f59e0b{% else %}#ef4444{% endif %}"></div>
+            <span>{{ pct }}%</span>
+          </div>
+        </td>
+        <td>
+          {% if passed %}<span class="status pass">Pass</span>
+          {% else %}<span class="status fail">Fail</span>{% endif %}
+        </td>
+        <td>{{ r.exam_type }}</td>
+        <td>{{ r.academic_year }}</td>
+        <td><a href="{{ url_for('student_report', roll_no=r.roll_no) }}" class="link-accent">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">📊</div>
+    <p>No results found. <a href="{{ url_for('add_result') }}">Add a result</a>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

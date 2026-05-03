@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Students — RMS{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Students</h1>
+    <p class="page-sub">{{ students | length }} student(s) enrolled</p>
+  </div>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary">+ Add Student</a>
+</div>
+
+<div class="card">
+  {% if students %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Section</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td class="muted">{{ loop.index }}</td>
+        <td><span class="badge">{{ s.roll_no }}</span></td>
+        <td><strong>{{ s.name }}</strong></td>
+        <td>{{ s.class }}</td>
+        <td>{{ s.section }}</td>
+        <td class="actions">
+          <a href="{{ url_for('student_report', roll_no=s.roll_no) }}" class="btn btn-sm btn-outline">Report</a>
+          <form method="POST" action="{{ url_for('delete_student', sid=s.id) }}" style="display:inline" onsubmit="return confirm('Delete {{ s.name }}?')">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🎓</div>
+    <p>No students yet. <a href="{{ url_for('add_student') }}">Add your first student</a>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Add Student — RMS{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Add Student</h1>
+    <p class="page-sub">Register a new student in the system</p>
+  </div>
+  <a href="{{ url_for('students') }}" class="btn btn-outline">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Roll Number *</label>
+        <input type="text" name="roll_no" class="form-input" placeholder="e.g. 2024001" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" name="name" class="form-input" placeholder="Student's full name" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Class *</label>
+        <select name="class" class="form-input" required>
+          <option value="">Select Class</option>
+          {% for c in ['Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12'] %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Section *</label>
+        <select name="section" class="form-input" required>
+          <option value="">Select Section</option>
+          {% for sec in ['A','B','C','D','E'] %}
+          <option value="{{ sec }}">Section {{ sec }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Add Student</button>
+      <a href="{{ url_for('students') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — RMS{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">Welcome to the Result Management System</p>
+  </div>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary">+ Add Student</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#e8f4fd;">🎓</div>
+    <div class="stat-body">
+      <div class="stat-value">{{ stats.students }}</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#fef3e2;">📚</div>
+    <div class="stat-body">
+      <div class="stat-value">{{ stats.subjects }}</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#edf7ed;">📊</div>
+    <div class="stat-body">
+      <div class="stat-value">{{ stats.results }}</div>
+      <div class="stat-label">Results Recorded</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Recent Results</h2>
+    <a href="{{ url_for('view_results') }}" class="link-muted">View all →</a>
+  </div>
+  {% if recent %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Roll No</th>
+        <th>Class</th>
+        <th>Exam</th>
+        <th>Total</th>
+        <th>%</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in recent %}
+      {% set pct = ((r.total / r.max_total) * 100) | round(1) %}
+      <tr>
+        <td><strong>{{ r.name }}</strong></td>
+        <td><span class="badge">{{ r.roll_no }}</span></td>
+        <td>{{ r.class }}</td>
+        <td>{{ r.exam_type }}</td>
+        <td>{{ r.total }}/{{ r.max_total }}</td>
+        <td>{{ pct }}%</td>
+        <td>
+          {% if pct >= 90 %}<span class="grade grade-a1">A1</span>
+          {% elif pct >= 80 %}<span class="grade grade-a2">A2</span>
+          {% elif pct >= 70 %}<span class="grade grade-b1">B1</span>
+          {% elif pct >= 60 %}<span class="grade grade-b2">B2</span>
+          {% elif pct >= 50 %}<span class="grade grade-c">C</span>
+          {% elif pct >= 33 %}<span class="grade grade-d">D</span>
+          {% else %}<span class="grade grade-f">F</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">📋</div>
+    <p>No results yet. <a href="{{ url_for('add_result') }}">Add the first result</a>.</p>
+  </div>
+  {% endif %}
+</div>
+
+<div class="quick-links">
+  <a href="{{ url_for('add_student') }}" class="quick-card">
+    <span class="qc-icon">👤</span>
+    <span>Add Student</span>
+  </a>
+  <a href="{{ url_for('add_subject') }}" class="quick-card">
+    <span class="qc-icon">📖</span>
+    <span>Add Subject</span>
+  </a>
+  <a href="{{ url_for('add_result') }}" class="quick-card">
+    <span class="qc-icon">✏️</span>
+    <span>Enter Result</span>
+  </a>
+  <a href="{{ url_for('view_results') }}" class="quick-card">
+    <span class="qc-icon">📊</span>
+    <span>View Results</span>
+  </a>
+</div>
+
+{% endblock %}

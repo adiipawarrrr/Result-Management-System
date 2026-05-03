@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Report — {{ student.name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ student.name }}</h1>
+    <p class="page-sub">Roll No: {{ student.roll_no }} &nbsp;|&nbsp; {{ student.class }} – Section {{ student.section }}</p>
+  </div>
+  <a href="{{ url_for('view_results') }}" class="btn btn-outline">← Back</a>
+</div>
+
+{% if exams %}
+  {% for (exam_type, year), data in exams.items() %}
+  {% set overall_pct = ((data.total / data.max) * 100) | round(1) if data.max > 0 else 0 %}
+  <div class="card" style="margin-bottom:2rem;">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">{{ exam_type }}</h2>
+        <span class="muted">Academic Year: {{ year }}</span>
+      </div>
+      <div class="report-summary">
+        <div class="summary-item">
+          <span class="summary-val">{{ data.total }}/{{ data.max }}</span>
+          <span class="summary-lbl">Total Marks</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-val">{{ overall_pct }}%</span>
+          <span class="summary-lbl">Percentage</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-val grade-display">
+            {% if overall_pct >= 90 %}A1
+            {% elif overall_pct >= 80 %}A2
+            {% elif overall_pct >= 70 %}B1
+            {% elif overall_pct >= 60 %}B2
+            {% elif overall_pct >= 50 %}C
+            {% elif overall_pct >= 33 %}D
+            {% else %}F{% endif %}
+          </span>
+          <span class="summary-lbl">Grade</span>
+        </div>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Marks Obtained</th>
+          <th>Max Marks</th>
+          <th>Percentage</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in data.results %}
+        {% set sub_pct = ((r.marks_obtained / r.max_marks) * 100) | round(1) %}
+        <tr>
+          <td><strong>{{ r.subject }}</strong></td>
+          <td>{{ r.marks_obtained }}</td>
+          <td>{{ r.max_marks }}</td>
+          <td>
+            <div class="progress-wrap">
+              <div class="progress-bar" style="width:{{ sub_pct }}%;background:{% if sub_pct>=60 %}#22c55e{% elif sub_pct>=33 %}#f59e0b{% else %}#ef4444{% endif %}"></div>
+              <span>{{ sub_pct }}%</span>
+            </div>
+          </td>
+          <td>
+            {% if r.status == 'Pass' %}<span class="status pass">Pass</span>
+            {% else %}<span class="status fail">Fail</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    <div class="empty-icon">📋</div>
+    <p>No results recorded for this student yet. <a href="{{ url_for('add_result') }}">Add results</a>.</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

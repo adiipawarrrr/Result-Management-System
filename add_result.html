@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Add Result — RMS{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Enter Result</h1>
+    <p class="page-sub">Record marks for a student</p>
+  </div>
+  <a href="{{ url_for('view_results') }}" class="btn btn-outline">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Student *</label>
+        <select name="student_id" class="form-input" required>
+          <option value="">Select Student</option>
+          {% for s in students %}
+          <option value="{{ s.id }}">{{ s.name }} ({{ s.roll_no }}) — {{ s.class }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject *</label>
+        <select name="subject_id" class="form-input" required>
+          <option value="">Select Subject</option>
+          {% for sub in subjects %}
+          <option value="{{ sub.id }}">{{ sub.name }} ({{ sub.class }}) — Max: {{ sub.max_marks }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Marks Obtained *</label>
+        <input type="number" name="marks_obtained" class="form-input" min="0" max="100" placeholder="0–100" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Exam Type *</label>
+        <select name="exam_type" class="form-input" required>
+          <option value="">Select Exam</option>
+          <option>Unit Test 1</option>
+          <option>Unit Test 2</option>
+          <option>Mid Term</option>
+          <option>Pre-Board</option>
+          <option>Final / Annual</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Academic Year *</label>
+        <select name="academic_year" class="form-input" required>
+          <option value="">Select Year</option>
+          {% for y in ['2024-25','2025-26','2026-27'] %}
+          <option value="{{ y }}">{{ y }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Result</button>
+      <a href="{{ url_for('view_results') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
